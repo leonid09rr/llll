@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff3f6" />
+  <title>Малина — с днём рождения!</title>
+  <style>
+    :root { --pink:#ff5d8f; --ink:#351b2d; --cream:#fff8f1; --gold:#ffbd45; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:
+      radial-gradient(circle at 7% 3%, #ffd0e1 0 10%, transparent 27%),
+      radial-gradient(circle at 95% 16%, #ffe1a3 0 9%, transparent 24%),
+      linear-gradient(145deg,#fff8fb 0%,#fff8ed 48%,#f8efff 100%); }
+    main { max-width:540px; margin:auto; overflow:hidden; }
+    .hero { min-height:100svh; padding:24px 20px 30px; display:flex; flex-direction:column; justify-content:center; text-align:center; position:relative; background:linear-gradient(180deg,#ffffffa8,#fff4f8a8); }
+    .sparkles { letter-spacing:10px; font-size:26px; animation:float 3s ease-in-out infinite; }
+    h1 { margin:15px 0 7px; font-size:clamp(42px, 13vw, 72px); line-height:.94; letter-spacing:-3px; }
+    h1 span { color:var(--pink); }
+    .subtitle { margin:0 auto 24px; max-width:330px; font-size:17px; line-height:1.45; }
+    .hero-photo { width:min(80vw,330px); aspect-ratio:1/1; margin:0 auto 25px; border:10px solid white; border-radius:44% 56% 50% 50%; overflow:hidden; transform:rotate(-4deg); box-shadow:0 20px 50px #c7709160; }
+    .hero-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 42%; transform:scale(1.3); }
+    .button { border:0; border-radius:999px; padding:16px 25px; background:var(--pink); color:white; font-size:16px; font-weight:800; box-shadow:0 12px 26px #e8477d55; cursor:pointer; }
+    .hint { margin-top:12px; font-size:12px; opacity:.65; }
+    section { padding:55px 18px; }
+    .eyebrow { color:var(--pink); text-transform:uppercase; letter-spacing:2px; font-size:12px; font-weight:900; }
+    h2 { margin:7px 0 12px; font-size:34px; line-height:1; letter-spacing:-1.5px; }
+    .lead { line-height:1.55; margin:0 0 22px; }
+    .reasons { display:grid; gap:10px; }
+    .reason { background:#fffffff0; border:1px solid #f5d6e0; border-radius:20px; padding:14px 15px; box-shadow:0 10px 24px #7f416014; }
+    .reason b { display:block; margin-bottom:3px; }
+    .gallery { padding-top:32px; }
+    .gallery-head { display:flex; justify-content:space-between; align-items:end; gap:10px; }
+    .counter { font-size:12px; opacity:.6; white-space:nowrap; }
+    .carousel { position:relative; margin-top:18px; }
+    .slide { display:none; position:relative; }
+    .slide.active { display:block; animation:appear .35s ease; }
+    .photo-frame { height:min(117vw, 575px); max-height:575px; border:8px solid #fff; border-radius:30px; overflow:hidden; background:#f6dce7; position:relative; box-shadow:0 18px 36px #5b274c30; }
+    .photo-frame img { position:absolute; width:100%; height:auto; left:0; top:-31%; display:block; }
+    .name-tag { position:absolute; z-index:3; left:14px; bottom:14px; padding:9px 13px; border-radius:999px; color:#fff; background:#351b2de8; font-weight:800; font-size:13px; box-shadow:0 5px 12px #351b2d40; }
+    .caption { padding:14px 4px 0; font-size:16px; line-height:1.4; }
+    .caption b { color:var(--pink); }
+    .nav { display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
+    .nav button { width:48px; height:48px; border:0; border-radius:50%; background:#fff; color:var(--ink); font-size:24px; box-shadow:0 8px 20px #7f416018; cursor:pointer; }
+    .dots { display:flex; gap:6px; justify-content:center; flex:1; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#e9becd; border:0; padding:0; }
+    .dot.active { width:21px; border-radius:99px; background:var(--pink); }
+    .wish { background:var(--pink); color:#fff; border-radius:32px; padding:28px 22px; text-align:center; box-shadow:0 18px 35px #e8477d44; }
+    .wish h2 { font-size:32px; }
+    .wish p { line-height:1.55; margin:0; }
+    .magic { margin-top:17px; background:#fff; color:var(--pink); }
+    .generator { padding-top:18px; }
+    .generator-card { position:relative; overflow:hidden; padding:24px 20px 21px; border-radius:30px; color:#fff; background:linear-gradient(135deg,#682b62,#c43f78 55%,#ff8b74); box-shadow:0 18px 38px #8f315044; }
+    .generator-card:after { content:"✦"; position:absolute; right:22px; top:12px; font-size:48px; color:#ffffff55; transform:rotate(15deg); }
+    .generator-card h2 { margin-top:5px; font-size:31px; }
+    .generator-card .eyebrow { color:#ffd9e7; }
+    .generator-result { min-height:82px; display:flex; align-items:center; justify-content:center; padding:16px; margin-top:18px; border:1px solid #ffffff55; border-radius:20px; background:#ffffff1a; font-size:18px; line-height:1.4; font-weight:750; text-align:center; }
+    .generator-button { width:100%; margin-top:14px; color:#5f2859; background:#fff; box-shadow:none; }
+    footer { padding:28px 20px 50px; text-align:center; font-size:13px; opacity:.72; }
+    .confetti { position:fixed; z-index:10; top:-20px; width:9px; height:15px; pointer-events:none; animation:fall 1.8s linear forwards; }
+    @keyframes fall { to { transform:translate3d(var(--x), 110vh, 0) rotate(680deg); } }
+    @keyframes float { 50% { transform:translateY(-7px) rotate(3deg); } }
+    @keyframes appear { from { opacity:0; transform:translateX(10px); } to { opacity:1; transform:none; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="sparkles">✨ 💗 ✨</div>
+    <h1>С днём рождения,<br><span>Малина!</span></h1>
+    <p class="subtitle">Сегодня официальный праздник самой красивой, доброй и слегка опасной королевы семейного чата.</p>
+    <div class="hero-photo"><img src="photo-1.jpg" alt="Малина с семьёй"></div>
+    <button class="button" onclick="document.querySelector('#generator').scrollIntoView({behavior:'smooth'}); confetti()">Открыть генератор пожеланий 🎁</button>
+    <div class="hint">листай вниз — там спрятаны фото и пожелания</div>
+  </section>
+
+  <section class="generator" id="generator">
+    <div class="generator-card">
+      <div class="eyebrow">Интерактивное поздравление</div>
+      <h2>Генератор пожеланий</h2>
+      <p>Нажми кнопку — и для Малины появится новое пожелание. Можно нажимать сколько угодно раз.</p>
+      <div class="generator-result" id="generator-result">Малина, пусть сегодня исполнится хотя бы одно твоё маленькое желание ✨</div>
+      <button class="button generator-button" onclick="randomWish()">Сгенерировать пожелание 💌</button>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="eyebrow">Досье именинницы</div>
+    <h2>Почему Малина — легенда</h2>
+    <p class="lead">Потому что рядом с ней всегда становится теплее, веселее и немного громче. Особенно когда начинается семейный разговор.</p>
+    <div class="reasons">
+      <div class="reason">💛 <b>Главная звезда семьи</b> Даже камера знает, кого показывать крупным планом.</div>
+      <div class="reason">😂 <b>Чемпион по настроению</b> Может одним взглядом сказать больше, чем десять сообщений.</div>
+      <div class="reason">💌 <b>Пожелания без лимита</b> Для Малины всегда найдётся ещё один повод улыбнуться.</div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="gallery-head"><div><div class="eyebrow">Фотоархив</div><h2>Малина в главной роли</h2></div><div class="counter" id="counter">1 / 9</div></div>
+    <div class="carousel" id="carousel">
+      <article class="slide active"><div class="photo-frame"><img src="photo-1.jpg" alt="Малина с семьёй"><div class="name-tag">Это Малина</div></div><div class="caption"><b>Кадр №1.</b> Когда семейный совет собрался, а Малина уже на месте.</div></article>
+      <article class="slide"><div class="photo-frame"><img src="photo-2.jpg" alt="Малина на семейном фото"><div class="name-tag">Малина — VIP</div></div><div class="caption"><b>Кадр №2.</b> Красота собралась в одном месте. Остальные просто попали в кадр.</div></article>
+      <article class="slide"><div class="photo-frame"><img src="photo-3.jpg" alt="Малина рядом с сестрой"><div class="name-tag">Главная красавица</div></div><div class="caption"><b>Кадр №3.</b> Улыбка, стиль и хорошее настроение — полный комплект.</div></article>
+      <article class="slide"><div class="photo-frame"><img src="photo-4.jpg" alt="Малина дома"><div class="name-tag">Малина дома</div></div><div class="caption"><b>Кадр №4.</b> Домашняя версия Малины: уютная, но всё равно начальница.</div></article>
+      <article class="slide"><div class="photo-frame"><img src="photo-5.jpg" alt="Малина на прогулке"><div class="name-tag">Малина на прогулке</div></div><div class="caption"><b>Кадр №5.</b> Даже на прогулке выглядит так, будто сейчас откроет бал.</div></article>
+      <article class="slide"><div class="photo-frame"><img src="photo-6.jpg" alt="Малина в красивом платье"><div class="name-tag">Праздничная Малина</div></div><div class="caption"><b>Кадр №6.</b> Наряд уровня: «все смотрят, а она делает вид, что привыкла».</div></article>
+      <article class="slide"><div class="photo-frame"><img src="photo-7.jpg" alt="Малина с семьёй на празднике"><div class="name-tag">Семейная легенда</div></div><div class="caption"><b>Кадр №7.</b> Вокруг праздник, а главный подарок семье — сама Малина.</div></article>
+      <article class="slide"><div class="photo-frame"><img src="photo-8.jpg" alt="Малина на улице"><div class="name-tag">Малина сияет</div></div><div class="caption"><b>Кадр №8.</b> Погода может быть любой, но настроение у Малины — праздничное.</div></article>
+      <article class="slide"><div class="photo-frame"><img src="photo-9.jpg" alt="Малина с братом"><div class="name-tag">Любимая сестра</div></div><div class="caption"><b>Кадр №9.</b> Финальный уровень милоты: рядом семья и ни одного скучного дня.</div></article>
+    </div>
+    <div class="nav"><button onclick="move(-1)" aria-label="Предыдущее фото">‹</button><div class="dots" id="dots"></div><button onclick="move(1)" aria-label="Следующее фото">›</button></div>
+  </section>
+
+  <section>
+    <div class="wish"><div style="font-size:34px">🎂 ✨ 💗</div><h2>Малина, мы тебя любим</h2><p>Пусть каждый новый день приносит радость, приятные сюрпризы и людей, рядом с которыми можно быть собой.</p></div>
+  </section>
+  <footer>С любовью от семьи 💗<br>Для нашей единственной Малины</footer>
+</main>
+<script>
+  const slides=[...document.querySelectorAll('.slide')], dotsBox=document.querySelector('#dots'), counter=document.querySelector('#counter'); let current=0;
+  slides.forEach((_,i)=>{const b=document.createElement('button'); b.className='dot'+(i===0?' active':''); b.onclick=()=>show(i); dotsBox.appendChild(b)});
+  function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===current));[...dotsBox.children].forEach((d,i)=>d.classList.toggle('active',i===current));counter.textContent=(current+1)+' / '+slides.length}
+  function move(n){show(current+n)}
+  let wishes=['новая мечта, которая исполнится быстрее, чем ты ожидаешь 💫','побольше денег и поменьше людей, которые их занимают 😄','путешествие туда, где фотографии получаются сами собой ✈️','год без лишних переживаний и с огромным запасом счастья 💗','чтобы каждый день находился повод сказать: «Вот это я удачно родилась!» 🎉'];
+  function randomWish(){document.querySelector('#generator-result').textContent=wishes[Math.floor(Math.random()*wishes.length)];confetti()}
+  function confetti(){for(let i=0;i<34;i++){const e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=['#ff5d8f','#ffbd45','#7bd8c5','#9a7bff'][i%4];e.style.setProperty('--x',(Math.random()*240-120)+'px');e.style.animationDelay=Math.random()*.35+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}}
+</script>
+</body>
+</html>
